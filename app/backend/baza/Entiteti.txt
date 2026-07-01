@@ -1,0 +1,21 @@
+Entiteti:
+-User *
+-Album *
+-Song *
+-Artist *
+-Genre *
+-Album Rating *
+-Listened Albums *
+-Comments
+-Song Mark (underrated, overrated, best, worst)
+
+---------------------------------------------------------------------------------------
+
+User:
+-username
+-mail
+-password
+-profile_description
+-profile_pic(optional)
+
+Album:
