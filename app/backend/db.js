@@ -1,9 +1,10 @@
 const mysql = require('mysql2');
+require('dotenv').config();
 
 const db = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: 'helt1234',
+    password: process.env.DB_PASSWORD,
     database: 'peak_music_db'
 });
 

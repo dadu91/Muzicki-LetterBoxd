@@ -29,7 +29,7 @@ function getAlbumByTitle(title) {
             if (err) reject(err);
             else resolve(results);
         });
-    })
+    });
 }
 
 function getAlbumById(id) {
@@ -45,7 +45,7 @@ function getAlbumById(id) {
             if (err) reject(err);
             else resolve(result[0]);
         });
-    })
+    });
 }
 
 function getAlbumsByGenre(genre) {
@@ -63,7 +63,7 @@ function getAlbumsByGenre(genre) {
             if (err) reject(err);
             else resolve(results);
         });
-    })
+    });
 }
 
 function getAlbumsSorted(order, sort) {
@@ -78,8 +78,8 @@ function getAlbumsSorted(order, sort) {
         db.query(sql, (err, results) => {
             if (err) reject(err);
             else resolve(results);
-        })
-    })
+        });
+    });
 }
 
 // POST RUTE
@@ -93,8 +93,8 @@ function postAlbum(album) {
         db.query(sql, [album.artist_id, album.title, album.release_year, album.album_cover], (err, result) => {
             if (err) reject(err);
             else resolve(result.insertId);
-        })
-    })
+        });
+    });
 }
 
 //PUT RUTE
@@ -108,8 +108,8 @@ function putAlbum(album) {
         db.query(sql, [album.title, album.release_year, album.album_cover, album.artist_id, album.id], (err, result) => {
             if (err) reject(err);
             else resolve(result.affectedRows);
-        })
-    })
+        });
+    });
 }
 
 //DELETE RUTE
@@ -123,8 +123,8 @@ function deleteAlbum(id) {
         db.query(sql, [id], (err, result) => {
             if (err) reject(err);
             else resolve(result.affectedRows);
-        })
-    })
+        });
+    });
 }
 
 module.exports = { getAllAlbums, getAlbumByTitle, getAlbumById, getAlbumsByGenre, getAlbumsSorted, postAlbum, putAlbum, deleteAlbum };

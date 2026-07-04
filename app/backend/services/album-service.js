@@ -10,9 +10,8 @@ async function fetchAlbumByTitle(title) {
 }
 
 async function fetchAlbumById(id) {
-    if (isNaN(id)) {
+    if (isNaN(id)) 
         throw new Error("ID must be a number!");
-    }
 
     return await getAlbumById(id);
 }
@@ -53,9 +52,8 @@ async function fetchPostAlbum(album) {
 
 //PUT RUTE
 async function fetchPutAlbum(album) {
-    if (isNaN(album.id)) {
+    if (isNaN(album.id)) 
         throw new Error("ID must be a number!");
-    }
 
     return await putAlbum(album);
 }
