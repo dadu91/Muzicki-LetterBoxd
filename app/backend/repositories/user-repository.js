@@ -95,7 +95,8 @@ function registerUser(user) {
 function putUser(user) {
     return new Promise((resolve, reject) => {
         const sql = `
-            UPDATE users SET username = ?, email = ?, password = ?
+            UPDATE users 
+            SET username = ?, email = ?, password = ?
             WHERE id = ?
         `
 
