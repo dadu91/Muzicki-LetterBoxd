@@ -27,7 +27,7 @@ async function handleRegisterUser(req, res) {
         const user = req.body;
         const insertId = await fetchRegisterUser(user);
 
-        res.status(201).json({ id: insertId });
+        res.status(201).json({id: insertId});
     } catch (err) {
         res.status(500).json({error: err.message});
     }

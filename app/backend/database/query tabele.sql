@@ -61,7 +61,7 @@ create table listened_albums (
 	album_id int,
     user_id int,
     listened_at timestamp default current_timestamp,
-    primary key (album_id, user_id), 
+    primary key (album_id, user_id),
     foreign key (album_id) references album(id),
     foreign key (user_id) references users(id)
 );
