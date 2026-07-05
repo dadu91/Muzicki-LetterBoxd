@@ -45,9 +45,12 @@ async function handleLoginUser(req, res) {
 //PUT RUTE
 async function handlePutUser(req, res) {
     try {
-        const id = req.params.id;
+        const id = req.user.id;
         const userReq = req.body;
-        const user = {id: id, ...userReq};
+        const user = {
+            ...userReq,
+            id: id
+        };
 
         const affectedRows = await fetchPutUser(user);
         if (affectedRows > 0) {
@@ -61,10 +64,11 @@ async function handlePutUser(req, res) {
 }
 
 //DELETE RUTE
-async function handleDeleteUser(req, res) {
+async function handleDeleteOwnAccount(req, res) {
     try {
-        const affectedRows = await fetchDeleteUser(req.params.id);
+        const userId = req.user.id;
 
+        const affectedRows = await fetchDeleteUser(userId);
         if (affectedRows > 0) {
             res.status(200).json({message: "User deleted successfully."});
         } else {
@@ -75,4 +79,19 @@ async function handleDeleteUser(req, res) {
     }
 }
 
-module.exports = { handleGetUserById, handleGetUserByUsername, handleRegisterUser, handleLoginUser, handlePutUser, handleDeleteUser }
+async function handleDeleteUser(req, res) {
+    try {
+        const userId = req.params.id;
+
+        const affectedRows = await fetchDeleteUser(userId);
+        if (affectedRows > 0) {
+            res.status(200).json({message: "User deleted successfully."});
+        } else {
+            res.status(404).json({message: "User not found."});
+        }
+    } catch (err) {
+        res.status(500).json({message: err.message});
+    }
+}
+
+module.exports = { handleGetUserById, handleGetUserByUsername, handleRegisterUser, handleLoginUser, handlePutUser, handleDeleteOwnAccount,handleDeleteUser }

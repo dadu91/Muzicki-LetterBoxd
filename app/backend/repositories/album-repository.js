@@ -9,9 +9,9 @@ function getAllAlbums() {
             JOIN artist ON album.artist_id = artist.id
         `;
         
-        db.query(sql, (err, results) => {
+        db.query(sql, (err, result) => {
             if (err) reject(err);
-            else resolve(results);
+            else resolve(result);
         });
     });
 }
@@ -25,9 +25,9 @@ function getAlbumByTitle(title) {
             WHERE album.title LIKE ?
         `;
 
-        db.query(sql, [`%${title}%`], (err, results) => {
+        db.query(sql, [`%${title}%`], (err, result) => {
             if (err) reject(err);
-            else resolve(results);
+            else resolve(result);
         });
     });
 }
@@ -59,9 +59,9 @@ function getAlbumsByGenre(genre) {
             WHERE genre.name = ?
         `
 
-        db.query(sql, [genre], (err, results) => {
+        db.query(sql, [genre], (err, result) => {
             if (err) reject(err);
-            else resolve(results);
+            else resolve(result);
         });
     });
 }
@@ -75,9 +75,9 @@ function getAlbumsSorted(order, sort) {
             ORDER BY ${order} ${sort}
         `
 
-        db.query(sql, (err, results) => {
+        db.query(sql, (err, result) => {
             if (err) reject(err);
-            else resolve(results);
+            else resolve(result);
         });
     });
 }

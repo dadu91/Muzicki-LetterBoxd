@@ -13,6 +13,9 @@ app.use('/users', userRoutes);
 const albumRatingRoutes = require('./routes/album-rating-routes');
 app.use('/album-ratings', albumRatingRoutes);
 
+const listenedRoutes = require('./routes/listened-albums-routes');
+app.use('/listened', listenedRoutes);
+
 app.listen(PORT, () => {
     console.log(`Server radi na portu ${PORT}`);
 });

@@ -1,13 +1,5 @@
 const db = require('../db');
 
-/**
-*    getRatingsByAlbumId(albumId) — sve ocjene za jedan album 
-*    getRatingByUserAndAlbum(userId, albumId) — ocjena konkretnog korisnika za konkretan album
-*    postRating(albumId, userId, rating, comment) — dodaj ocjenu
-*    putRating(albumId, userId, rating, comment) — izmijeni ocjenu
-*    deleteRating(albumId, userId) — obriši ocjenu
-*/
-
 //GET RUTE
 function getRatingsByAlbumId(albumId) {
     return new Promise((resolve, reject) => {
@@ -37,7 +29,7 @@ function getRatingByAlbumAndUser(albumId, userId) {
 
         db.query(sql, [userId, albumId], (err, result) => {
             if (err) reject(err);
-            else resolve(result);
+            else resolve(result[0]);
         });
     });
 }

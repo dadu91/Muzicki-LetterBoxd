@@ -74,7 +74,10 @@ async function handlePutAlbum(req, res) {
     try {
         const id = req.params.id;
         const albumReq = req.body;
-        const album = {id: id, ...albumReq};
+        const album = {
+            ...albumReq,
+            id: id
+        };
 
         const affectedRows = await fetchPutAlbum(album);
         if (affectedRows > 0) {

@@ -25,7 +25,14 @@ async function handleGetRatingByAlbumAndUser(req, res) {
 //POST RUTE
 async function handlePostRating(req, res) {
     try {
-        const albumRating = req.body;
+        const albumId = req.query.albumId;
+        const userId = req.user.id;
+        const albumRatingReq = req.body;
+        const albumRating = {
+            ...albumRatingReq,
+            albumId: albumId, 
+            userId: userId
+        };
 
         const affectedRows = await fetchPostRating(albumRating);
         if (affectedRows > 0) {
@@ -42,9 +49,13 @@ async function handlePostRating(req, res) {
 async function handlePutRating(req, res) {
     try {
         const albumId = req.query.albumId;
-        const userId = req.query.userId;
+        const userId = req.user.id;
         const albumRatingReq = req.body;
-        const albumRating = {albumId: albumId, userId: userId, ...albumRatingReq};
+        const albumRating = {
+            ...albumRatingReq,
+            albumId: albumId, 
+            userId: userId
+        };
 
         const affectedRows = await fetchPutRating(albumRating);
         if (affectedRows > 0) {
@@ -61,7 +72,7 @@ async function handlePutRating(req, res) {
 async function handleDeleteRating(req, res) {
     try {
         const albumId = req.query.albumId;
-        const userId = req.query.userId;
+        const userId = req.user.id;
 
         const affectedRows = await fetchDeleteRating(albumId, userId);
         if (affectedRows > 0) {
