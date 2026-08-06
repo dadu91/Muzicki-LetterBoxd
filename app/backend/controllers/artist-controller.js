@@ -1,5 +1,6 @@
 const { fetchAllArtists, fetchArtistById, fetchArtistByName, fetchPostArtist, fetchPutArtist, fetchDeleteArtist } = require('../services/artist-service');
 
+//GET RUTE
 async function handleGetAllArtists(req, res) {
     try {
         const artists = await fetchAllArtists();
@@ -29,18 +30,28 @@ async function handleGetArtistByName(req, res) {
     }
 }
 
+//POST RUTE
 async function handlePostArtist(req, res) {
     try {
-        const insertId = await fetchPostArtist(req.body);
+        const artist = {
+            ...req.body,
+            picture: req.file ? req.file.filename : null
+        };
+            const insertId = await fetchPostArtist(artist);
         res.status(201).json({ id: insertId });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 }
 
+//PUT RUTE
 async function handlePutArtist(req, res) {
     try {
-        const artist = { ...req.body, id: req.params.id };
+        const artist = {
+            ...req.body,
+            id: req.params.id,
+            picture: req.file ? req.file.filename : null
+        };
         const affectedRows = await fetchPutArtist(artist);
         if (affectedRows > 0) {
             res.status(200).json({ message: "Artist updated successfully." });
@@ -52,6 +63,7 @@ async function handlePutArtist(req, res) {
     }
 }
 
+//DELETE RUTE
 async function handleDeleteArtist(req, res) {
     try {
         const affectedRows = await fetchDeleteArtist(req.params.id);

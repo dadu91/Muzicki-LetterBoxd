@@ -62,7 +62,11 @@ async function handleAlbumsSorted(req, res) {
 //POST RUTE
 async function handlePostAlbum(req, res) {
     try {
-        const insertId = await fetchPostAlbum(req.body);
+        const album = {
+            ...req.body,
+            album_cover: req.file ? req.file.filename : null
+        };
+        const insertId = await fetchPostAlbum(album);
         res.status(201).json({ id: insertId });
     } catch (err) {
         res.status(500).json({error: err.message});
@@ -76,7 +80,8 @@ async function handlePutAlbum(req, res) {
         const albumReq = req.body;
         const album = {
             ...albumReq,
-            id: id
+            id: id,
+            album_cover: req.file ? req.file.filename : null
         };
 
         const affectedRows = await fetchPutAlbum(album);
