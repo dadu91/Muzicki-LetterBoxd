@@ -30,6 +30,16 @@ function getGenreByName(name) {
     });
 }
 
+function getGenreByExactName(name) {
+    return new Promise((resolve, reject) => {
+        const sql = `SELECT id, name FROM genre WHERE name = ?`;
+        db.query(sql, [name], (err, result) => {
+            if (err) reject(err);
+            else resolve(result);
+        });
+    });
+}
+
 function postGenre(genre) {
     return new Promise((resolve, reject) => {
         const sql = `INSERT INTO genre(name) VALUES (?)`;
@@ -60,4 +70,4 @@ function deleteGenre(id) {
     });
 }
 
-module.exports = { getAllGenres, getGenreById, getGenreByName, postGenre, putGenre, deleteGenre };
+module.exports = { getAllGenres, getGenreById, getGenreByName, getGenreByExactName, postGenre, putGenre, deleteGenre };

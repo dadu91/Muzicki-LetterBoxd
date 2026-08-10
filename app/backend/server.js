@@ -1,8 +1,10 @@
 const express = require('express');
+const cors = require('cors');
 const app = express();
 const PORT = 3000;
 
 app.use(express.json());
+app.use(cors());
 
 const albumRoutes = require('./routes/album-routes');
 app.use('/albums', albumRoutes);
@@ -13,7 +15,7 @@ app.use('/users', userRoutes);
 const albumRatingRoutes = require('./routes/album-rating-routes');
 app.use('/album-ratings', albumRatingRoutes);
 
-const listenedRoutes = require('./routes/listened-albums-routes');
+const listenedRoutes = require('./routes/listened-album-routes');
 app.use('/listened-albums', listenedRoutes);
 
 const listRoutes = require('./routes/list-routes');

@@ -30,6 +30,16 @@ function getArtistByName(name) {
     });
 }
 
+function getArtistByExactName(name) {
+    return new Promise((resolve, reject) => {
+        const sql = `SELECT id, name, description, picture FROM artist WHERE name = ?`;
+        db.query(sql, [name], (err, result) => {
+            if (err) reject(err);
+            else resolve(result);
+        });
+    });
+}
+
 function postArtist(artist) {
     return new Promise((resolve, reject) => {
         const sql = `INSERT INTO artist(name, description, picture) VALUES (?, ?, ?)`;
@@ -60,4 +70,4 @@ function deleteArtist(id) {
     });
 }
 
-module.exports = { getAllArtists, getArtistById, getArtistByName, postArtist, putArtist, deleteArtist };
+module.exports = { getAllArtists, getArtistById, getArtistByName, getArtistByExactName, postArtist, putArtist, deleteArtist };

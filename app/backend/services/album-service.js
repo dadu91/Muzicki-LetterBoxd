@@ -1,4 +1,7 @@
+const { postAlbumGenre } = require('../repositories/album-genre-repository');
 const { getAllAlbums, getAlbumByTitle, getAlbumById, getAlbumsByGenre, getAlbumsSorted, postAlbum, putAlbum, deleteAlbum } = require('../repositories/album-repository');
+const { getArtistByExactName } = require('../repositories/artist-repository');
+const { getGenreByExactName } = require('../repositories/genre-repository');
 
 //GET RUTE
 async function fetchAllAlbums() {
@@ -40,14 +43,31 @@ async function fetchAlbumsSorted(order, sort) {
 //POST RUTE
 async function fetchPostAlbum(album) {
     const albumByTitle = await getAlbumByTitle(album.title);
-
     const sameArtist = albumByTitle.some(a => a.artist_id === album.artist_id);
 
     if (sameArtist) {
         throw new Error("Album alredy exists!");
     }
 
-    return await postAlbum(album);
+    // ovdje pretvaram artist name koji saljem u ruti u artist id
+    const artist = await getArtistByExactName(album.artist_name);
+    album.artist_id = artist[0].id;
+
+    //ovdje genre-ove koje dobijem po imenu pretvaram u id
+    const genreIds = await Promise.all(
+        album.genres.map(async genre => {
+            const result = await getGenreByExactName(genre);
+            return result[0].id;
+        })
+    );
+
+    const albumId = await postAlbum(album);
+
+    await Promise.all(
+        genreIds.map(genreId => postAlbumGenre(albumId, genreId))
+    );
+
+    return albumId;
 }
 
 //PUT RUTE
