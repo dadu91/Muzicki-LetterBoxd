@@ -1,0 +1,91 @@
+#page-body {
+    display: flex;
+    gap: 30px;
+}
+
+.cover-and-links {
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+}
+
+.song-container {
+    flex: 1;
+}
+
+#user-activity-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    
+
+#page-body {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 100px;
+}
+
+#album-cover {
+    width: 300px;
+    height: 300px;
+}
+
+
+
+#listened-like-save {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.listened, .like, .save {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    font-size: smaller;
+}
+
+#listened-like-save svg {
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#rating-dial {
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.submit-rating {
+    padding: 5px 20px;
+    margin: 10px 0;
+    background-color: rgb(189, 188, 188);
+    border: none;
+    border-radius: 5px;
+}
+
+#song-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#song-table td {
+    padding: 8px 15px;
+    border-bottom: 1px solid rgb(50, 50, 50);
+}
+
+#song-table tr:hover {
+    background-color: rgb(50, 50, 50);
+}
+
+

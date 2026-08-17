@@ -1,0 +1,13 @@
+.navbar {
+    width: 100%;
+    padding: 30px 10px;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 20px;
+
+}
+
+#logo {
+    padding-right: 100px;
+}

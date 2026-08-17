@@ -13,8 +13,14 @@ async function fetchSongById(id) {
 }
 
 async function fetchPostSong(song) {
+    if (song.albumName) {
+        const album = await getAlbumByExactName(song.albumName);
+        song.album_id = album[0].id;
+    }
+
     if (isNaN(song.album_id))
         throw new Error("album_id must be a number!");
+
     return await postSong(song);
 }
 

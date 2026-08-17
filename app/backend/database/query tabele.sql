@@ -106,3 +106,9 @@ CREATE TABLE follow (
     FOREIGN KEY (follower_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (followed_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+
+
+-- ALTERED TABLES
+ALTER TABLE album ADD COLUMN spotify_url VARCHAR(255);
+ALTER TABLE album ADD COLUMN pitchfork_url VARCHAR(255);

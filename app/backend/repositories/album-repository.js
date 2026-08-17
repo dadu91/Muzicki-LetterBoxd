@@ -4,7 +4,7 @@ const db = require('../db');
 function getAllAlbums() {
     return new Promise((resolve, reject) => {
         const sql = `
-            SELECT album.id, album.title, artist.name AS artist_name
+            SELECT album.id, album.title, album.album_cover,artist.name AS artist_name
             FROM album
             JOIN artist ON album.artist_id = artist.id
         `;
@@ -19,7 +19,7 @@ function getAllAlbums() {
 function getAlbumByTitle(title) {
     return new Promise((resolve, reject) => {
         const sql = `
-            SELECT album.id, album.title, artist.name as artist_name
+            SELECT album.id, album.title, album.album_cover, artist.name as artist_name
             FROM album
             JOIN artist ON album.artist_id = artist.id
             WHERE album.title LIKE ?
@@ -35,7 +35,7 @@ function getAlbumByTitle(title) {
 function getAlbumById(id) {
     return new Promise((resolve, reject) => {
         const sql = `
-            SELECT album.id, album.title, artist.name as artist_name
+            SELECT album.id, album.title, album.spotify_url, album.pitchfork_url, album.album_cover, artist.name as artist_name
             FROM album
             JOIN artist ON album.artist_id = artist.id
             WHERE album.id = ?
@@ -51,13 +51,13 @@ function getAlbumById(id) {
 function getAlbumsByGenre(genre) {
     return new Promise((resolve, reject) => {
         const sql = `
-            SELECT album.id, album.title, artist.name as artist_name
+            SELECT album.id, album.title, album.album_cover,artist.name as artist_name
             FROM album
             JOIN artist ON album.artist_id = artist.id
             JOIN album_genre ON album.id = album_genre.album_id
             JOIN genre ON genre.id = album_genre.genre_id
             WHERE genre.name = ?
-        `
+        `;
 
         db.query(sql, [genre], (err, result) => {
             if (err) reject(err);
@@ -69,11 +69,11 @@ function getAlbumsByGenre(genre) {
 function getAlbumsSorted(order, sort) {
     return new Promise((resolve, reject) => {
         const sql = `
-            SELECT album.id, album.title, artist.name as artist_name
+            SELECT album.id, album.title, album.album_cover,artist.name as artist_name
             FROM album
             JOIN artist ON album.artist_id = artist.id
             ORDER BY ${order} ${sort}
-        `
+        `;
 
         db.query(sql, (err, result) => {
             if (err) reject(err);
@@ -86,11 +86,11 @@ function getAlbumsSorted(order, sort) {
 function postAlbum(album) {
     return new Promise((resolve, reject) => {
         const sql = `
-            INSERT INTO album(artist_id, title, release_year, album_cover) 
-            VALUES (?, ?, ?, ?)
-        `
+            INSERT INTO album(artist_id, title, release_year, album_cover, spotify_url, pitchfork_url) 
+            VALUES (?, ?, ?, ?, ?, ?)
+        `;
 
-        db.query(sql, [album.artist_id, album.title, album.release_year, album.album_cover], (err, result) => {
+        db.query(sql, [album.artist_id, album.title, album.release_year, album.album_cover, album.spotify_url, album.pitchfork_url], (err, result) => {
             if (err) reject(err);
             else resolve(result.insertId);
         });
@@ -101,11 +101,11 @@ function postAlbum(album) {
 function putAlbum(album) {
     return new Promise((resolve, reject) => {
         const sql = `
-            UPDATE album SET title = ?, release_year = ?, album_cover = ?, artist_id = ?
+            UPDATE album SET title = ?, release_year = ?, album_cover = ?, artist_id = ?, spotify_url = ?, pitchfork_url = ?
             WHERE id = ?
         `
 
-        db.query(sql, [album.title, album.release_year, album.album_cover, album.artist_id, album.id], (err, result) => {
+        db.query(sql, [album.title, album.release_year, album.album_cover, album.artist_id, album.spotify_url, album.pitchfork_url, album.id], (err, result) => {
             if (err) reject(err);
             else resolve(result.affectedRows);
         });

@@ -1,0 +1,28 @@
+.home-page {
+    margin: 10px;
+}
+
+.section-title {
+    margin: 20px 10px 0 10px;
+}
+
+/* Boja strelica */
+.swiper-button-next,
+.swiper-button-prev {
+    color: white;
+}
+
+/* Veličina strelica */
+.swiper-button-next,
+.swiper-button-prev {
+    width: 20px;
+    height: 20px;
+}
+
+.swiper {
+    padding: 0 20px ;
+}
+
+.swiper-button-next:hover, .swiper-button-prev:hover {
+    color: rgb(208, 188, 163);
+}

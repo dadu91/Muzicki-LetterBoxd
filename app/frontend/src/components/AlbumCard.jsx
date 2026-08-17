@@ -1,12 +1,15 @@
 import { Link } from "react-router-dom";
+import './AlbumCard.css'
 
 function AlbumCard({id, title, artist, cover}) {
     return (
         <Link to={`/albums/${id}`}>
-            <div>
+            <div className="album-card">
                 <img src={cover} alt={title} />
-                <p>{title}</p>
-                <p>{artist}</p>
+                <div className="title-artist">
+                    <p>{title}</p>
+                    <p>{artist}</p>
+                </div>
             </div>
         </Link>
     );
