@@ -80,11 +80,11 @@ function getUserByEmail(email) {
 function registerUser(user) {
     return new Promise((resolve, reject) => {
         const sql = `
-            INSERT INTO users(username, email, password, role) 
-            VALUES (?, ?, ?, ?)
+            INSERT INTO users(username, email, password) 
+            VALUES (?, ?, ?)
         `
 
-        db.query(sql, [user.username, user.email, user.password, user.role], (err, result) => {
+        db.query(sql, [user.username, user.email, user.password], (err, result) => {
             if (err) reject(err);
             else resolve(result.insertId);
         });

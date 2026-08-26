@@ -37,6 +37,7 @@ function HomePage() {
                                 title={album.title}
                                 artist={album.artist_name}
                                 cover={album.album_cover}
+                                release_year={album.release_year}
                             />
                         </SwiperSlide>
                     ))}
@@ -60,6 +61,7 @@ function HomePage() {
                                     title={album.title}
                                     artist={album.artist_name}
                                     cover={album.album_cover}
+                                    release_year={album.release_year}
                                 />
                             </SwiperSlide>
                         ))}

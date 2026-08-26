@@ -1,13 +1,125 @@
 .navbar {
     width: 100%;
-    padding: 30px 10px;
+    padding: 30px 20px;
     display: flex;
     align-items: center;
+    justify-content: center;
     flex-direction: row;
-    gap: 20px;
-
+    gap: 120px;
 }
 
 #logo {
-    padding-right: 100px;
+    font-size: 40px;
+    /* flex: 1; */
+    justify-content: center;
+    white-space: nowrap;
+    /* padding-right: 100px; */
+}
+
+.search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    right: 5px;
+    color: gray;
+    cursor: pointer;
+}
+
+.search-container input {
+    padding: 5px 15px;
+    border: 0;
+    border-radius: 10px;
+}
+
+.navbar-functions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 25px;
+    flex: 1;
+    font-size: 20px;
+}
+
+.navbar-functions a:hover {
+    color: antiquewhite;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.login-form input, .login-form button {
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 5px;
+}
+
+.login-form svg {
+    font-size: 24px;
+}
+
+.login-form svg:hover {
+    cursor: pointer;
+    color: bisque;
+}
+
+.login-form button:hover {
+    background-color: bisque;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+#user-block {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+    gap: 10px;
+    font-size: 20px;
+    padding: 8px 10px;
+}
+
+#user-block .profile-pic {
+    font-size: 40px;
+}
+
+#user-block:hover {
+    background-color: rgb(72, 64, 64);
+    box-shadow: inset 0 0 0 8px rgb(72, 64, 64);
+    cursor: pointer;
+}
+
+#dropdown {
+    margin-left: -7px;
+}
+
+#dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgb(164, 158, 158);
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+    z-index: 100; 
+    width: 100%;
+}
+
+#dropdown-menu a:hover, #dropdown-menu p:hover {
+    background-color: rgb(179, 176, 174);
 }

@@ -1,0 +1,82 @@
+.dicover-body {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.filter-section {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    gap: 20px;
+}
+
+#filter-form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.select-box {
+    font-size: 15px;
+    color: black;
+    
+}
+
+.select-box:hover {
+    background-color: aqua;
+}
+
+.discover {
+    gap: 10px;
+}
+
+#filter-btn {
+    padding: 10px 25px;
+    border-radius: 5px;
+    background-color: antiquewhite;
+}
+
+#filter-btn:hover {
+    background-color: rgb(228, 215, 199);
+    cursor: pointer;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #444;
+    margin: 10px 0;
+}
+
+.tabs button {
+    padding: 10px 20px;
+    margin-right: 5px;
+    border-top: 0px;
+    color: white;
+    background-color: #444;
+    border-bottom: solid;
+    border-right: solid;
+    border-left: none;
+    border-end-end-radius: 5px;
+    border-color: rgb(125, 117, 117);
+}
+
+.tabs button:hover {
+    background-color: rgb(122, 113, 101);
+    cursor: pointer;
+}
+
+.all-albums {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0px;
+}
+
+.all-artists {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0px;
+
+}

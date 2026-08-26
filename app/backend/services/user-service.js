@@ -35,7 +35,7 @@ async function fetchRegisterUser(user) {
         for (let i = 0; i < user.password.length; i++) {
             if (/[A-Z]/.test(user.password[i]))
                 hasUpper = true;
-            else if (/[!@#$%^&*]/.test(user.password[i])) 
+            else if (/[.!@#$%^&*]/.test(user.password[i])) 
                 hasSpecial = true;
             else if (/[0-9]/.test(user.password[i]))
                 hasNumber = true; 
@@ -55,7 +55,7 @@ async function fetchRegisterUser(user) {
 
 async function fetchLoginUser(username, password) {
     const user = await getUserByUsernameWithPassword(username);
-
+    console.log(user);
     if (!user)
         throw new Error("User with this username doesn't exist!");
         

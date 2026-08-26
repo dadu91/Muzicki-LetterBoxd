@@ -74,7 +74,7 @@ UPDATE album SET spotify_url = '4LH4d3cOWNNsVw41Gqt2kv' WHERE title = 'The Dark 
 UPDATE album SET spotify_url = '0bCAjiUamIFqKJsekOYuRw' WHERE title = 'Wish You Were Here';
 UPDATE album SET spotify_url = '6dVIqQ8qmQ5GBnJ9shOYGE' WHERE title = 'OK Computer';
 UPDATE album SET spotify_url = '6GjwtEZcfenmOf6l18N7T7' WHERE title = 'Kid A';
-UPDATE album SET spotify_url = '2guirTSStGOfK9FoA0xABT' WHERE title = 'Nevermind';
+UPDATE album SET spotify_url = '2UJcKiJxNryhL050F5Z1Fk' WHERE title = 'Nevermind';
 UPDATE album SET spotify_url = '0ETFjACtuP2ADo6LFhL6HN' WHERE title = 'Abbey Road';
 UPDATE album SET spotify_url = '1J8QW9qsMLx3staWaHpQmU' WHERE title = 'Led Zeppelin IV';
 UPDATE album SET spotify_url = '7EMM3aA9DM3sAh7oSRSGMq' WHERE title = 'The Rise and Fall of Ziggy Stardust';
@@ -239,6 +239,8 @@ UPDATE album SET album_cover = 'https://upload.wikimedia.org/wikipedia/en/0/09/T
 UPDATE album SET album_cover = 'https://upload.wikimedia.org/wikipedia/en/e/e5/In_Utero_%28Nirvana%29_album_cover.jpg' WHERE title = 'In Utero';
 
 SELECT * FROM album;
+
+SELECT * FROM users;
 
 SELECT * FROM artist;
 DELETE FROM album WHERE id > 0;

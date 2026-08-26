@@ -1,5 +1,5 @@
 const { postAlbumGenre } = require('../repositories/album-genre-repository');
-const { getAllAlbums, getAlbumByTitle, getAlbumById, getAlbumsByGenre, getAlbumsSorted, postAlbum, putAlbum, deleteAlbum } = require('../repositories/album-repository');
+const { getAllAlbums, getAlbumByTitle, getAlbumById, getAlbumsByGenre, getAlbumsSorted, getAlbumsFiltered, postAlbum, putAlbum, deleteAlbum } = require('../repositories/album-repository');
 const { getArtistByExactName } = require('../repositories/artist-repository');
 const { getGenreByExactName } = require('../repositories/genre-repository');
 
@@ -38,6 +38,16 @@ async function fetchAlbumsSorted(order, sort) {
     else {
         throw new Error("Invalid sort/order input!");
     }
+}
+
+async function fetchAlbumsFiltered(genres, year, sortOption) {
+    if (year && (year < 1920 || year > 2026))
+        throw new Error("Year out of bound!");
+    const options = ["oldest", "newest", "best_rated", "worst_rated", "popular"]
+    if (sortOption && !options.includes(sortOption))
+        throw new Error("Invalid sort option type");
+    
+    return await getAlbumsFiltered(genres, year, sortOption);
 }
 
 //POST RUTE
@@ -87,4 +97,4 @@ async function fetchDeleteAlbum(id) {
     return await deleteAlbum(id);
 }
 
-module.exports = { fetchAllAlbums, fetchAlbumByTitle, fetchAlbumById, fetchAlbumsByGenre, fetchAlbumsSorted, fetchPostAlbum, fetchPutAlbum, fetchDeleteAlbum };
+module.exports = { fetchAllAlbums, fetchAlbumByTitle, fetchAlbumById, fetchAlbumsByGenre, fetchAlbumsSorted, fetchAlbumsFiltered,fetchPostAlbum, fetchPutAlbum, fetchDeleteAlbum };

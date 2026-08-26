@@ -1,4 +1,4 @@
-#page-body {
+#album-page-body {
     display: flex;
     gap: 30px;
 }
@@ -77,6 +77,11 @@
 #song-table {
     width: 100%;
     border-collapse: collapse;
+}
+
+#song-table th {
+    padding: 8px 15px;
+    text-align: left;
 }
 
 #song-table td {

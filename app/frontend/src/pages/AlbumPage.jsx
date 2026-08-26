@@ -4,8 +4,11 @@ import { useParams } from 'react-router-dom';
 
 import { CiMusicNote1, CiHeart, CiBookmark } from "react-icons/ci";
 import { FaChevronUp, FaChevronDown } from 'react-icons/fa';
+import { RiHashtag } from "react-icons/ri";
+import { FaRegClock } from "react-icons/fa";
 
 import './AlbumPage.css';
+import { HiHashtag } from 'react-icons/hi';
 
 function AlbumPage() {
     const { id } = useParams();
@@ -35,7 +38,7 @@ function AlbumPage() {
     if (!album) return <p>Loading...</p>;
 
     return (
-        <div id='page-body'>
+        <div id='album-page-body'>
             <div className='cover-and-links'>
                 <h3>"{album.title}" by {album.artist_name}</h3>
                 <img id='album-cover' src={album.album_cover || 'https://placehold.co/150x150'} alt={album.title} />
@@ -57,7 +60,11 @@ function AlbumPage() {
             <div className='song-container'>
                 <table id='song-table'>
                     <thead>
-                        
+                        <tr>
+                            <th><RiHashtag/></th>
+                            <th>Title</th>
+                            <th><FaRegClock/></th>
+                        </tr>
                     </thead>
                     <tbody>
                         {songs.map(song => (

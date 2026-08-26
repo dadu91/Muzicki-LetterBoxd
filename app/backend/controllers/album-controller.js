@@ -1,4 +1,4 @@
-const { fetchAllAlbums, fetchAlbumByTitle, fetchAlbumById, fetchAlbumsByGenre, fetchAlbumsSorted, fetchPostAlbum, fetchPutAlbum, fetchDeleteAlbum } = require('../services/album-service');
+const { fetchAllAlbums, fetchAlbumByTitle, fetchAlbumById, fetchAlbumsByGenre, fetchAlbumsSorted, fetchAlbumsFiltered, fetchPostAlbum, fetchPutAlbum, fetchDeleteAlbum } = require('../services/album-service');
 
 //GET RUTE
 async function handleGetAllAlbums(req, res) {
@@ -59,6 +59,20 @@ async function handleAlbumsSorted(req, res) {
     }
 }
 
+async function handleAlbumsFiltered(req, res) {
+    try {
+        const genres = req.query.genres ? req.query.genres.split(',') : [];
+        const year = req.query.year;
+        const sortOption = req.query.sortOption;
+
+        const albums = await fetchAlbumsFiltered(genres, year, sortOption);
+        
+        res.json(albums);
+    } catch (err) {{
+        res.status(500).json({error: err.message});
+    }}
+}
+
 //POST RUTE
 async function handlePostAlbum(req, res) {
     try {
@@ -110,4 +124,4 @@ async function handleDeleteAlbum(req, res) {
     }
 }
 
-module.exports = { handleGetAllAlbums, handleGetAlbumByTitle, handleGetAlbumById, handleAlbumsByGenre, handleAlbumsSorted, handlePostAlbum, handlePutAlbum, handleDeleteAlbum };
+module.exports = { handleGetAllAlbums, handleGetAlbumByTitle, handleGetAlbumById, handleAlbumsByGenre, handleAlbumsSorted, handleAlbumsFiltered, handlePostAlbum, handlePutAlbum, handleDeleteAlbum };
